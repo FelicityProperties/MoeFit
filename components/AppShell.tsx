@@ -12,6 +12,7 @@ import {
   Settings,
   Flame,
 } from "lucide-react";
+import { ChatPill } from "./ChatPill";
 import { clsx } from "./ui";
 import { ReactNode } from "react";
 import { CLOUD_ENABLED, useStore, type CloudStatus } from "@/lib/store";
@@ -82,6 +83,8 @@ export function AppShell({ children }: { children: ReactNode }) {
           {children}
         </main>
       </div>
+
+      {pathname !== "/coach" && <ChatPill />}
 
       {/* Mobile bottom nav */}
       <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-7 border-t border-line bg-white/85 px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden">
